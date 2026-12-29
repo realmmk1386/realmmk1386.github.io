@@ -60,8 +60,10 @@ function display(){
  $('#bio').textContent=$('#about').textContent;
  $('footer a').innerHTML=tr('بازگشت به بالا','Back to top')+icon('up');
  $('h1').innerHTML=tr('نمونه‌<br><em>کارها</em>','Selected<br><em>Work</em>');
- $('.hero p').textContent=tr('طراح گرافیک و توسعه‌دهنده وب','Graphic Designer & Web Developer');
- $('meta[name=description]').content=document.title+' — '+$('.hero p').textContent;
+ $('.hero p').textContent=tr('طراح گرافیک و وایب‌کُدر','Graphic Designer & Vibe Coder');
+ const areas=tr(['طراحی بصری','وب‌سایت','پلاگین ماینکرفت'],['Visual Design','Websites','Minecraft Plugins']);
+ $('.specialties').textContent=areas.join(' • ');
+ $('meta[name=description]').content=document.title+' — '+$('.hero p').textContent+' — '+areas.join(' • ');
  for(const k of ['grid','list','close']){
   const el=k==='close'?$('.close'):$('#'+k);
   el.innerHTML=icon(k);
