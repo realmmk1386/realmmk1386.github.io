@@ -1,0 +1,16 @@
+# Only publish the static site
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/mark.svg
+!/style.css
+!/app.js
+!/projects.js
+!/fonts/
+!/images/
+/images/*
+!/images/*.webp
+/fonts/*
+!/fonts/*.woff2
+!/fonts/*-LICENSE.txt
