@@ -8,11 +8,11 @@
 <title>Selected Work | MMK Craft</title>
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css?v=518d4d35">
-<link rel="stylesheet" href="music.css?v=806bbbe2">
+<link rel="stylesheet" href="music.css?v=a206b9d1">
 <link rel="preload" as="image" href="images/city.webp">
 <script defer src="projects.js?v=c58bbffe"></script>
 <script defer src="app.js?v=89a33fe5"></script>
-<script defer src="music.js?v=9af9e947"></script>
+<script defer src="music.js?v=3eaa18b0"></script>
 </head>
 <body id="top">
 <a class="skip" href="#work"></a>
@@ -22,7 +22,8 @@
 <div class="actions">
 <button id="lang"></button><button class="contact dark"></button></div>
 </header>
-<button id="sound" type="button" aria-label="Play music" hidden>
+<div id="music-player" hidden>
+<button id="sound" type="button" aria-label="Play music">
 <span class="disc" aria-hidden="true">
 <svg viewBox="0 0 42 42">
 <circle class="groove" cx="21" cy="21" r="19"/>
@@ -32,8 +33,33 @@
 <path class="pause" d="M15.5 15h4v12h-4zM22.5 15h4v12h-4z"/>
 </svg></span>
 <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-<span class="sound-caption" aria-hidden="true"><span></span><bdi dir="ltr"></bdi></span>
 </button>
+<button type="button" id="sound-more" aria-label="Music controls" aria-controls="sound-panel" aria-expanded="false">
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+</button>
+<div id="sound-panel" role="group" aria-label="Music controls">
+<div class="sound-console">
+ <div class="track-row">
+  <div class="track-credit" lang="en" aria-live="polite" aria-atomic="true"><strong></strong><span></span></div>
+  <button type="button" id="sound-prev" aria-label="Previous track">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2.5v14H5zM19 5v14L8 12z"/></svg>
+  </button>
+  <button type="button" id="sound-next" aria-label="Next track">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 5H19v14h-2.5zM5 5v14l11-7z"/></svg>
+  </button>
+ </div>
+ <div class="volume-row">
+  <button type="button" id="sound-mute" aria-label="Mute">
+   <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/><path class="silent" d="m16 10 5 5m0-5-5 5"/>
+   </svg>
+  </button>
+  <input id="sound-volume" type="range" min="0" max="100" value="22" aria-label="Music volume">
+  <span class="volume-value" aria-hidden="true"></span>
+ </div>
+</div>
+</div>
+</div>
 <main>
 <section class="hero">
 <div class="wrap">
