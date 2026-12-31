@@ -32,6 +32,26 @@
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let retryOnInteraction=true;
  let index=0,failures=0,frame=0,last=0,ctx,analyser,data;
+ // Keep reloads in this tab independent of any other open portfolio tabs.
+ const playbackKey='music-playback';
+ let manuallyPaused=false,resumeAt=0,lastSave=0;
+ function restorePlayback(){
+  try{
+   const state=JSON.parse(sessionStorage.getItem(playbackKey));
+   const match=tracks.findIndex(track=>track.file===state?.file);
+   if(match<0||!Number.isFinite(state.time)||state.time<0)return;
+   index=match;
+   resumeAt=state.time;
+   manuallyPaused=state.paused===true;
+  }catch{} // Storage may be disabled or contain an invalid entry.
+ }
+ function savePlayback(){
+  lastSave=performance.now();
+  const time=resumeAt||audio.currentTime;
+  try{
+   sessionStorage.setItem(playbackKey,JSON.stringify({file:tracks[index].file,time,paused:manuallyPaused}));
+  }catch{}
+ }
  function sync(){
   const playing=!audio.paused&&!audio.ended;
   const fa=document.documentElement.lang==='fa';
@@ -147,9 +167,17 @@
  function load(){
   ring.style.strokeDashoffset=100;
   audio.src=tracks[index].file;
+  // Set the starting position before play(), including when autoplay is blocked.
+  if(resumeAt)audio.currentTime=resumeAt;
   sync();
-  play();
+  if(!manuallyPaused)play();
  }
+ audio.onloadedmetadata=()=>{
+  if(!resumeAt)return;
+  const target=resumeAt<audio.duration?resumeAt:0;
+  resumeAt=0;
+  if(Math.abs(audio.currentTime-target)>.25)audio.currentTime=target;
+ };
  function play(){
   if(!nativeVolume&&!ctx&&window.AudioContext&&location.protocol!=='file:'){
    try{ctx=new AudioContext()}catch{}
@@ -163,14 +191,17 @@
   });
  }
  function advance(step=1){
+  resumeAt=0;
   index=(index+step+tracks.length)%tracks.length;
   load();
+  savePlayback();
  }
- previous.onclick=()=>advance(-1);
- next.onclick=()=>advance();
+ previous.onclick=()=>{manuallyPaused=false;advance(-1)};
+ next.onclick=()=>{manuallyPaused=false;advance()};
  audio.ontimeupdate=()=>{
   if(Number.isFinite(audio.duration)&&audio.duration>0)
    ring.style.strokeDashoffset=100*(1-audio.currentTime/audio.duration);
+  if(!audio.paused&&performance.now()-lastSave>=4000)savePlayback();
  };
  audio.onended=()=>advance();
  audio.onerror=()=>{
@@ -214,12 +245,20 @@
   touchY=null;
  });
  button.onclick=()=>{
-  if(audio.paused)play();
+  manuallyPaused=!audio.paused;
+  if(!manuallyPaused)play();
   else{disarm();audio.pause();sync()}
+  savePlayback();
  };
- document.addEventListener('visibilitychange',meter);
+ window.addEventListener('pagehide',savePlayback);
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)savePlayback();
+  meter();
+ });
  reduced.addEventListener('change',meter);
  new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  player.hidden=false;
+ restorePlayback();
+ if(manuallyPaused)disarm();
  load();
 })();
