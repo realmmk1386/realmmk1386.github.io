@@ -8,11 +8,11 @@
 <title>Selected Work | MMK Craft</title>
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css?v=518d4d35">
-<link rel="stylesheet" href="music.css?v=b1162859">
+<link rel="stylesheet" href="music.css?v=806bbbe2">
 <link rel="preload" as="image" href="images/city.webp">
 <script defer src="projects.js?v=c58bbffe"></script>
 <script defer src="app.js?v=89a33fe5"></script>
-<script defer src="music.js?v=50572b74"></script>
+<script defer src="music.js?v=9af9e947"></script>
 </head>
 <body id="top">
 <a class="skip" href="#work"></a>
@@ -23,8 +23,16 @@
 <button id="lang"></button><button class="contact dark"></button></div>
 </header>
 <button id="sound" type="button" aria-label="Play music" hidden>
-<span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-<svg viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M3 1v14l11-7z"/><path class="pause" d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>
+<span class="disc" aria-hidden="true">
+<svg viewBox="0 0 42 42">
+<circle class="groove" cx="21" cy="21" r="19"/>
+<circle class="progress" cx="21" cy="21" r="19" pathLength="100" transform="rotate(-90 21 21)"/>
+<circle class="core" cx="21" cy="21" r="15.5"/>
+<path class="play" d="M17 14.8Q17 13.6 18.1 14.3L28 20.2Q29.1 21 28 21.8L18.1 27.7Q17 28.4 17 27.2Z"/>
+<path class="pause" d="M15.5 15h4v12h-4zM22.5 15h4v12h-4z"/>
+</svg></span>
+<span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+<span class="sound-caption" aria-hidden="true"><span></span><bdi dir="ltr"></bdi></span>
 </button>
 <main>
 <section class="hero">

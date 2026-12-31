@@ -10,10 +10,14 @@
  if(!tracks.length)return;
  const button=document.querySelector('#sound');
  const audio=new Audio();
- audio.preload='none';
+ audio.preload='metadata';
  audio.volume=.22;
  const bars=[...button.querySelectorAll('i')];
+ const ring=button.querySelector('.progress');
+ const caption=button.querySelector('.sound-caption');
+ const bins=[1,2,3,5,8,14,25,48,90];
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let retryOnInteraction=true;
  let index=0,failures=0,frame=0,last=0,ctx,analyser,data;
  function sync(){
   const playing=!audio.paused&&!audio.ended;
@@ -22,7 +26,8 @@
   button.classList.toggle('playing',playing);
   button.setAttribute('aria-label',action);
   button.setAttribute('aria-description',tracks[index].credit);
-  button.title=action+' · '+tracks[index].credit;
+  caption.firstElementChild.textContent=action;
+  caption.lastElementChild.textContent=tracks[index].credit;
  }
  function stopMeter(){
   cancelAnimationFrame(frame);
@@ -33,7 +38,7 @@
   if(now-last>42){
    last=now;
    analyser.getByteFrequencyData(data);
-   bars.forEach((bar,i)=>bar.style.transform='scaleY('+(.12+.88*data[1<<i]/255)+')');
+   bars.forEach((bar,i)=>bar.style.transform='scaleY('+(.12+.88*data[bins[i]]/255)+')');
   }
   frame=requestAnimationFrame(draw);
  }
@@ -57,14 +62,17 @@
   }catch{stopMeter()}
  }
  function load(){
+  ring.style.strokeDashoffset=100;
   audio.src=tracks[index].file;
   sync();
   play();
  }
  function play(){
   if(ctx?.state==='suspended')ctx.resume().catch(()=>{});
+  const source=audio.src;
   audio.play().catch(error=>{
-   if(error.name==='NotAllowedError')button.classList.add('waiting');
+   if(source!==audio.src||error.name==='AbortError')return;
+   if(error.name==='NotAllowedError'&&retryOnInteraction)button.classList.add('waiting');
    sync();
   });
  }
@@ -72,17 +80,36 @@
   index=(index+1)%tracks.length;
   load();
  }
+ audio.ontimeupdate=()=>{
+  if(Number.isFinite(audio.duration)&&audio.duration>0)
+   ring.style.strokeDashoffset=100*(1-audio.currentTime/audio.duration);
+ };
  audio.onended=advance;
  audio.onerror=()=>{
   if(++failures<tracks.length)advance();
-  else{stopMeter();button.hidden=true}
+  else{disarm();stopMeter();button.hidden=true}
  };
- audio.onplaying=()=>{button.classList.remove('waiting');failures=0;sync();meter()};
+ audio.onplaying=()=>{disarm();failures=0;sync();meter()};
  audio.onpause=()=>{stopMeter();sync()};
  audio.onwaiting=stopMeter;
+ // Only retry a blocked start during a real activation, never after a manual pause.
+ function disarm(){
+  retryOnInteraction=false;
+  button.classList.remove('waiting');
+  document.removeEventListener('click',activate,true);
+  document.removeEventListener('keydown',activate,true);
+ }
+ function activate(e){
+  if(!retryOnInteraction||!e.isTrusted||button.contains(e.target)||!audio.paused)return;
+  if(e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
+  if(e.type==='keydown'&&!['Enter',' '].includes(e.key))return;
+  play();
+ }
+ document.addEventListener('click',activate,true);
+ document.addEventListener('keydown',activate,true);
  button.onclick=()=>{
   if(audio.paused)play();
-  else audio.pause();
+  else{disarm();audio.pause();sync()}
  };
  document.addEventListener('visibilitychange',meter);
  reduced.addEventListener('change',meter);
