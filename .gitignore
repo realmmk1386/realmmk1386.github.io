@@ -16,3 +16,6 @@
 /fonts/*
 !/fonts/*.woff2
 !/fonts/*-LICENSE.txt
+!/audio/
+/audio/*
+!/audio/0[1-5].mp3

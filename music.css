@@ -4,6 +4,7 @@
  background:#080d14f7;color:var(--cyan);border:1px solid #285459;
  width:44px;height:60px;flex-direction:column;gap:7px;
 }
+#sound.waiting{border-color:var(--cyan)}
 #sound:hover,#sound:focus-visible{border-color:var(--cyan)}
 #sound svg{width:14px;height:14px;fill:currentColor}
 #sound:not(.playing) .pause,#sound.playing .play{display:none}

@@ -1,9 +1,16 @@
 (()=>{
  // Only published, same-site audio files go here, in playback order.
- const tracks=[];
+ const tracks=[
+  {file:'audio/01.mp3',credit:'High Forever Edgerunners Lo-Fi (Sped Up) — Draszem'},
+  {file:'audio/02.mp3',credit:'I Really Want to Stay at Your House — Rosa Walton, Hallie Coggins'},
+  {file:'audio/03.mp3',credit:'Worth It — Corbin'},
+  {file:'audio/04.mp3',credit:'In Love With Myself — Petite Meller, Kalman Chodakiewitz, Eli Shiffman'},
+  {file:'audio/05.mp3',credit:'Daj Mi Jeszcze Jedna Szanse — Piernikowski'}
+ ];
  if(!tracks.length)return;
  const button=document.querySelector('#sound');
  const audio=new Audio();
+ audio.preload='none';
  audio.volume=.22;
  const bars=[...button.querySelectorAll('i')];
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -14,6 +21,7 @@
   const action=playing?(fa?'مکث موسیقی':'Pause music'):(fa?'پخش موسیقی':'Play music');
   button.classList.toggle('playing',playing);
   button.setAttribute('aria-label',action);
+  button.setAttribute('aria-description',tracks[index].credit);
   button.title=action+' · '+tracks[index].credit;
  }
  function stopMeter(){
@@ -32,10 +40,11 @@
  // Leave playback on the media element if the browser blocks Web Audio.
  async function meter(){
   stopMeter();
-  if(reduced.matches||document.hidden||audio.paused||!window.AudioContext)return;
+  if(reduced.matches||document.hidden||audio.paused||!window.AudioContext||location.protocol==='file:')return;
   try{
    ctx??=new AudioContext();
    if(ctx.state==='suspended')await ctx.resume();
+   if(document.hidden||reduced.matches)return;
    if(ctx.state!=='running'||audio.paused)return;
    if(!analyser){
     analyser=ctx.createAnalyser();
@@ -54,7 +63,10 @@
  }
  function play(){
   if(ctx?.state==='suspended')ctx.resume().catch(()=>{});
-  audio.play().catch(sync);
+  audio.play().catch(error=>{
+   if(error.name==='NotAllowedError')button.classList.add('waiting');
+   sync();
+  });
  }
  function advance(){
   index=(index+1)%tracks.length;
@@ -65,7 +77,7 @@
   if(++failures<tracks.length)advance();
   else{stopMeter();button.hidden=true}
  };
- audio.onplaying=()=>{failures=0;sync();meter()};
+ audio.onplaying=()=>{button.classList.remove('waiting');failures=0;sync();meter()};
  audio.onpause=()=>{stopMeter();sync()};
  audio.onwaiting=stopMeter;
  button.onclick=()=>{
