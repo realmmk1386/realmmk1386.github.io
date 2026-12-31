@@ -46,6 +46,16 @@ h1 em::after{content:'';display:inline-block;width:.42em;height:.24em;margin-inl
 .specialties{margin-top:6px;color:#acdde3;font:500 clamp(13px,1vw,17px)/1.6 Manrope}
 [dir=rtl] .specialties{font:400 15px/1.6 Vazir}
 .bar{min-height:102px;gap:18px}
+#include-other{margin-inline-start:auto;min-height:44px;font-size:14px;color:var(--gray);gap:10px}
+#include-other::before{content:'';width:36px;height:20px;box-sizing:border-box;border:1px solid #737581;border-radius:20px;background:#1a1b22}
+#include-other span{position:relative}
+#include-other span::before{content:'';position:absolute;inset-inline-start:-42px;top:calc(50% - 6px);width:12px;height:12px;border-radius:50%;background:#c9cbd4;transition:transform .18s ease-out,background .18s}
+#include-other[aria-checked=true]{color:var(--cyan)}
+#include-other[aria-checked=true]::before{border-color:var(--cyan);background:#113237}
+#include-other[aria-checked=true] span::before{background:var(--cyan);transform:translateX(16px)}
+[dir=rtl] #include-other[aria-checked=true] span::before{transform:translateX(-16px)}
+#include-other:hover{color:var(--ink)}
+[dir=rtl] #include-other{font-size:15px}
 .filters{gap:clamp(16px,2.5vw,44px);flex-wrap:wrap;color:var(--gray);row-gap:4px}
 .filters button{min-height:44px;position:relative}
 .filters [aria-pressed=true]{color:var(--cyan)}
@@ -71,7 +81,9 @@ h1 em::after{content:'';display:inline-block;width:.42em;height:.24em;margin-inl
 .cover.plugin .pic{padding:6%}
 .caption{width:100%;padding-top:16px;gap:8px}
 .caption strong{display:block;font-size:clamp(18px,1.7vw,30px);font-weight:800;letter-spacing:-.03em}
-[lang=fa] .caption strong{letter-spacing:0}
+.caption strong:lang(fa){letter-spacing:0}
+.caption strong:lang(fa),.info :is(h2,p):lang(fa){font-family:Vazir,Manrope,sans-serif}
+.caption strong:lang(en),.info :is(h2,p):lang(en){font-family:Manrope,Vazir,sans-serif}
 small{color:var(--gray)}
 .caption .arrow{width:28px;height:28px;transition:color .2s}
 .list .project{gap:24px;padding:16px 0;border-top:1px solid var(--line)}
@@ -114,6 +126,10 @@ header{height:68px}nav{display:none}#bio{display:flex}.bar{min-height:86px}
 .hero .wrap{min-height:305px}.hero::before{background-position:58% center}
 h1,[dir=rtl] h1{font-size:76px}
 #gallery.grid{gap:30px 16px}
+}
+@media(max-width:700px){
+ .bar{flex-wrap:wrap;padding:16px 0;row-gap:0}
+ #include-other{order:1;flex-basis:100%;justify-content:start;font-size:13px}
 }
 @media(max-width:650px){
 .wrap{width:90%}header{gap:6px}.brand{font-size:16px;gap:2px}.brand img{width:60px}.dark{height:38px;padding:0 12px;gap:6px;font-size:12px}.dark:lang(fa){font-size:14px}.dark .i{width:16px}.actions{gap:12px}#lang{font-size:14px;gap:5px}#lang .i{width:16px}

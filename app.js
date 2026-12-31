@@ -23,6 +23,13 @@ const tr=(a,b)=>fa?a:b;
 const dialog=$('dialog'), content=$('article');
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const gallery=$('#gallery');
+const otherSwitch=$('#include-other');
+let includeOther=saved('mmk-include-other')==='1';
+otherSwitch.onclick=()=>{
+ includeOther=!includeOther;
+ save('mmk-include-other',includeOther?'1':'0');
+ render();
+};
 // Observe only incoming cards. A card already in view never needs to fade out.
 const observer='IntersectionObserver' in window ? new IntersectionObserver(entries=>{
  for(const {target,isIntersecting} of entries){
@@ -49,6 +56,7 @@ function display(){
  const lang=tr('fa','en');
  document.documentElement.lang=lang;
  document.documentElement.dir=tr('rtl','ltr');
+ $('#include-other span').textContent=tr('نمایش نمونه‌کارهای انگلیسی','Include Persian work');
  labels={design:tr('دیزاین','Design'),code:tr('وایب کد','Vibe Code'),plugin:tr('پلاگین ماینکرفت','Minecraft plugins'),web:tr('وب‌سایت','Websites'),all:tr('همه آثار','All work'),card:tr('کارت ویزیت','Business cards'),thumb:tr('تامبنیل یوتیوب','Thumbnails'),poster:tr('پوستر','Posters'),logo:tr('لوگو','Logos')};
  $('.ig').innerHTML=tr('اینستاگرام','Instagram')+icon('arrow');
  document.title=tr('نمونه‌کارها','Selected Work')+' | MMK Craft';
@@ -72,8 +80,26 @@ function display(){
  }
  render();
 }
+function galleryProjects(){
+ const primary=tr('fa','en'), secondary=tr('en','fa');
+ const items=projects[primary].map(p=>({...p,lang:primary}));
+ if(!includeOther)return items;
+ // Shared artwork can have different covers and slide order in each language.
+ const key=p=>[...(p.slides || [p.id])].sort().join('|');
+ const existing=new Set(items.map(key));
+ for(const p of projects[secondary]){
+  if(existing.has(key(p)))continue;
+  items.push({...p,lang:secondary});
+  existing.add(key(p));
+ }
+ return items;
+}
+function category(p){
+ return labels[p.type]+(p.lang===document.documentElement.lang?'':' · '+tr('انگلیسی','Persian'));
+}
 function render(){
- const data=projects[tr('fa','en')];
+ otherSwitch.setAttribute('aria-checked',includeOther);
+ const data=galleryProjects();
  const group=p=>['plugin','web'].includes(p.type)?'code':'design';
  const current=data.filter(p=>active==='all'||group(p)===active);
  const types=active==='all'?[]:['all',...new Set(current.map(p=>p.type))];
@@ -86,7 +112,7 @@ function render(){
  $('.subfilters').innerHTML=filters(types,sub,true);
  for(const k of ['grid','list'])$('#'+k).setAttribute('aria-pressed',view===k);
  $('#gallery').className=view;
- $('#gallery').innerHTML=shown.map((p,i)=>'<button class="project" data-index="'+i+'"><span class="cover '+p.type+'">'+art(p,i)+'</span><span class="caption"><span><strong>'+p.title+'</strong><small>'+labels[p.type]+'</small></span>'+icon('arrow')+'</span></button>').join('');
+ $('#gallery').innerHTML=shown.map((p,i)=>'<button class="project" data-index="'+i+'"><span class="cover '+p.type+'">'+art(p,i)+'</span><span class="caption"><span><strong lang="'+p.lang+'" dir="auto">'+p.title+'</strong><small>'+category(p)+'</small></span>'+icon('arrow')+'</span></button>').join('');
  observeCards();
  $('.sr').textContent=new Intl.NumberFormat(tr('fa','en')).format(shown.length)+tr(' پروژه',' projects');
 }
@@ -103,7 +129,7 @@ function detail(i){
  const url=p.modrinth||(p.post?'https://www.instagram.com/p/'+p.post+'/':'');
  const linkLabel=p.modrinth?tr('مشاهده در مادرینث','View on Modrinth'):tr('مشاهده در اینستاگرام','View on Instagram');
  const options=p.slides?'<div class="slides">'+p.slides.map((id,j)=>'<button aria-pressed="'+(j===0)+'" aria-label="'+tr('تصویر ','Image ')+(j+1)+'">'+art({id},0)+'</button>').join('')+'</div>':'';
- openModal('<div class="detail"><a class="visual" href="images/'+p.id+'.webp" target="_blank" rel="noopener" aria-label="'+tr('نمایش تصویر کامل','Open full image')+'">'+art(p,0)+'</a><div class="info"><small>'+labels[p.type]+'</small><h2 id="heading">'+p.title+'</h2><p>'+p.text+'</p>'+options+
+ openModal('<div class="detail"><a class="visual" href="images/'+p.id+'.webp" target="_blank" rel="noopener" aria-label="'+tr('نمایش تصویر کامل','Open full image')+'">'+art(p,0)+'</a><div class="info"><small>'+category(p)+'</small><h2 id="heading" lang="'+p.lang+'" dir="auto">'+p.title+'</h2><p lang="'+p.lang+'" dir="auto">'+p.text+'</p>'+options+
  (url?'<a class="post" target="_blank" rel="noopener noreferrer" href="'+url+'">'+linkLabel+icon('arrow')+'</a>':'')+
  (shown.length>1?'<button id="next">'+tr('پروژه بعدی','Next project')+icon('next')+'</button>':'')+'</div></div>');
  const slides=document.querySelectorAll('.slides button');
