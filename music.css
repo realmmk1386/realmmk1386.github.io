@@ -1,39 +1,21 @@
-header.wrap{position:relative;z-index:5}
-#sound{height:42px;width:40px;color:var(--cyan)}
-.meter{height:20px;display:inline-flex;align-items:center;gap:2px;direction:ltr}
-.meter i{background:var(--cyan);width:3px;height:100%;transform:scaleY(.28)}
+#sound[hidden]{display:none}
+#sound{
+ position:fixed;z-index:4;bottom:max(18px,env(safe-area-inset-bottom));inset-inline-end:max(8px,calc(3vw - 22px));
+ background:#080d14f7;color:var(--cyan);border:1px solid #285459;
+ width:44px;height:60px;flex-direction:column;gap:7px;
+}
+#sound:hover,#sound:focus-visible{border-color:var(--cyan)}
+#sound svg{width:14px;height:14px;fill:currentColor}
+#sound:not(.playing) .pause,#sound.playing .play{display:none}
+#sound:not(.playing) .meter{opacity:.55}
+.meter{height:19px;display:inline-flex;align-items:center;gap:2px;direction:ltr}
+.meter i{background:var(--cyan);width:2px;height:100%;transform:scaleY(.28)}
 .meter i:nth-child(2),.meter i:nth-child(6){transform:scaleY(.6)}
 .meter i:nth-child(3){transform:scaleY(.88)}
 .meter i:nth-child(4){transform:scaleY(.45);background:var(--accent)}
 .meter i:nth-child(5){transform:scaleY(.75);background:var(--accent)}
-#sound[aria-expanded=true],#sound:hover{background:#102027}
-#sound-panel{position:absolute;inset-block-start:calc(100% - 5px);inset-inline-end:0;width:min(360px,100%);max-height:calc(100dvh - 95px);overflow:auto;background:#0d1017;padding:12px 19px 16px;border:1px solid #2e3743;border-block-start:2px solid var(--cyan);box-shadow:0 12px 34px #0009}
-.sound-title,#tracks a,#select-audio{display:flex;align-items:center}
-.sound-title{justify-content:space-between}
-#music-title{font:400 14px Mono,Vazir;letter-spacing:.035em;text-transform:uppercase;margin:0;color:var(--cyan)}
-#music-title:lang(fa){font:600 16px Vazir;letter-spacing:0}
-#dismiss{width:38px;height:38px;color:#c7c9d2}
-#tracks a{min-height:48px;line-height:1.45;justify-content:start;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;text-align:left;gap:12px}
-#sound-panel{font:500 14px Manrope,Vazir;text-transform:none;letter-spacing:0}
-#tracks a span{color:#ff5b9c;font:12px Mono}
-#tracks a div{flex:1}
-#sound-panel #tracks a small{display:block;color:#b8bac7;font:500 12px/1.45 Manrope;text-transform:none;letter-spacing:0;margin-top:3px}
-#tracks time{color:var(--cyan);font:11px Mono}
-#deck [hidden]{display:none}
-#tracks .arrow{margin-left:auto;width:15px;transform:none;color:var(--cyan)}
-#select-audio{position:relative;cursor:pointer;justify-content:center;min-height:42px;margin:16px 0 8px;color:var(--cyan);background:#102329;font-size:14px}
-#audio-files{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-#select-audio:focus-within{outline:2px solid var(--cyan);outline-offset:3px}
-#file-note{color:#b4b8c5;font-size:12px;text-align:center;line-height:1.6}
-#deck:not([hidden]){display:flex;align-items:center;position:sticky;top:0;z-index:4;background:#0b0d13fa;border-block:1px solid #26323a;gap:5px;padding-inline:max(5vw,calc((100vw - 1400px)/2));height:46px}
-html:has(#deck:not([hidden])){scroll-padding-block-start:58px}
-#deck button{width:40px;height:42px;flex-shrink:0}
-#mini-meter{display:flex;margin-inline-end:8px}
-#playing{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;font-size:13px;color:var(--ink)}
-#playback,#tracks a:hover,#dismiss:hover,#deck button:hover{color:var(--cyan)}
-#stop-player{color:var(--gray)}
-#playback svg,#skip-track svg{width:17px;height:17px;fill:currentColor}
-@media(min-width:801px) and (max-width:1060px){header.wrap{gap:10px}nav,.actions{gap:12px}header .dark{gap:8px;padding:0 14px}}
-@media(max-width:650px){header .actions{gap:8px}#sound{width:34px}.meter{height:18px}.meter i{width:2px}}
-@media(max-width:420px){header #lang .i,header .dark .i{display:none}header .dark{padding:0 10px}header .actions{gap:6px}}
-@media(max-width:355px){header .brand{font-size:0}header .brand img{width:66px}}
+@media(max-width:960px){
+ #sound{width:62px;height:42px;flex-direction:row;bottom:max(8px,env(safe-area-inset-bottom));inset-inline-end:8px}
+ body:has(#sound:not([hidden])) footer{padding-bottom:65px}
+ html:has(#sound:not([hidden])){scroll-padding-bottom:60px}
+}
