@@ -8,17 +8,35 @@
 <title>Selected Work | MMK Craft</title>
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css?v=518d4d35">
+<link rel="stylesheet" href="music.css?v=1540c6fc">
 <link rel="preload" as="image" href="images/city.webp">
 <script defer src="projects.js?v=c58bbffe"></script>
 <script defer src="app.js?v=89a33fe5"></script>
+<script defer src="music.js?v=d730e33e"></script>
 </head>
 <body id="top">
 <a class="skip" href="#work"></a>
 <header class="wrap">
 <a href="#top" class="brand" dir="ltr"><img src="mark.svg" width="100" height="32" alt="MMK">Craft</a>
 <nav><a href="#work"></a><button id="about"></button><a class="ig" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/mmk.craft/"></a></nav>
-<div class="actions"><button id="lang"></button><button class="contact dark"></button></div>
+<div class="actions">
+<button id="sound" aria-expanded="false" aria-controls="sound-panel" aria-label="Music">
+<span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+</button>
+<section id="sound-panel" aria-labelledby="music-title" hidden>
+<div class="sound-title"><h2 id="music-title"></h2><button id="dismiss"></button></div>
+<div id="tracks"></div>
+<label id="select-audio"><span></span><input id="audio-files" type="file" accept="audio/*" multiple></label>
+<p id="file-note"></p>
+</section>
+<button id="lang"></button><button class="contact dark"></button></div>
 </header>
+<aside id="deck" hidden>
+<div id="mini-meter" aria-hidden="true"></div>
+<bdi id="playing" dir="auto"></bdi>
+<button id="playback"></button><button id="skip-track"></button><button id="stop-player"></button>
+</aside>
+<div id="audio-status" role="status" class="sr"></div>
 <main>
 <section class="hero">
 <div class="wrap">
