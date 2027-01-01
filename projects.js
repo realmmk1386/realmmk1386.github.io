@@ -5,6 +5,7 @@ const plugins={
 };
 const projects={
  en:[
+  {id:'hideout',post:'Dhql1d8ug_P',type:'thumb',title:'Roblox Hideout',text:'For this Roblox 99 Nights thumbnail, I lined up the players’ frightened faces with the deer peeking through the boards. The red in “IT FOUND US!” echoes the hoodie on the other side of the frame.'},
   {id:'sign', slides:['sign','studio','book'], post:'DhccrZXm3YJ',type:'logo',title:'Rasta Architecture',text:'Two facades meet at a corner. The space between their vertical lines forms an R. I tested the mark on a street sign, a studio wall and a portfolio cover.'},
   {id:'ravi',post:'DhYvnuIkUDi',type:'card',title:'Ravi Clothing',text:'A business card for a fictional boutique. The back doubles as a personal invitation to return for 15% off and a complimentary styling session.'},
   {...plugins.ocean,text:'Set individual cooldowns for weapons, food, items and enchantments on Minecraft servers. Players can see the time remaining in their hotbar.'},
